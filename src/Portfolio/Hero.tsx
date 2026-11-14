@@ -137,9 +137,9 @@ function MarginNote() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6, delay: 3 }}
     >
-      he makes suns.
+      yes, that&apos;s the sunflower
       <br />
-      click them, he likes it
+      from Plants vs. Zombies
       <svg viewBox="0 0 90 50" className="absolute -right-20 top-3 w-20 overflow-visible">
         <motion.path
           d="M2 10 C 30 0, 60 8, 78 34 M66 30 L79 36 L80 22"
