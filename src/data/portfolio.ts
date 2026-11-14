@@ -17,7 +17,8 @@ export const profile = {
  * Tune these numbers to match the beats of your audio clip.
  * Without the audio, slides auto-advance every few seconds instead.
  */
-const IMG = "https://res.cloudinary.com/dkv3bx51z/image/upload/f_auto,q_auto,w_1000";
+const IMG =
+  "https://res.cloudinary.com/dkv3bx51z/image/upload/f_auto,q_auto,w_1000";
 const VID = "https://res.cloudinary.com/dkv3bx51z/video/upload";
 
 export type GallerySlide =
@@ -25,15 +26,27 @@ export type GallerySlide =
   | { type: "video"; src: string; poster: string; at: number };
 
 export const gallery: GallerySlide[] = [
- 
   { type: "image", src: `${IMG}/v1793561185/1000151562_on3ema.jpg`, at: 0 },
-  { type: "video", src: `${VID}/v1793561150/1000148469_shgrfd.mp4`, poster: `${VID}/so_0,w_1000/v1793561150/1000148469_shgrfd.jpg`, at: 4.5 },
-  { type: "image", src: `${IMG}/v1793561129/1000144779_zh0sc0.png`, at: 2.3},
+  {
+    type: "video",
+    src: `${VID}/v1793561150/1000148469_shgrfd.mp4`,
+    poster: `${VID}/so_0,w_1000/v1793561150/1000148469_shgrfd.jpg`,
+    at: 4.5,
+  },
+  { type: "image", src: `${IMG}/v1793561129/1000144779_zh0sc0.png`, at: 2.3 },
   { type: "image", src: `${IMG}/v1793561126/1000123334.jpg_vxzme9.jpg`, at: 9 },
-  { type: "image", src: `${IMG}/v1793561117/1000132684.jpg_ddtanl.jpg`, at: 11.3 },
+  {
+    type: "image",
+    src: `${IMG}/v1793561117/1000132684.jpg_ddtanl.jpg`,
+    at: 11.3,
+  },
   { type: "image", src: `${IMG}/v1793561119/1000123377_y0zsl4.jpg`, at: 13.5 },
-  { type: "image", src: `${IMG}/v1793561117/1000149059.jpg_dp6bgo.jpg`, at: 15.8 },
-   { type: "image", src: profile.photo,  at:  6.8   },
+  {
+    type: "image",
+    src: `${IMG}/v1793561117/1000149059.jpg_dp6bgo.jpg`,
+    at: 15.8,
+  },
+  { type: "image", src: profile.photo, at: 6.8 },
 ];
 
 export const audio = {
@@ -124,7 +137,7 @@ export const projects: Project[] = [
   {
     title: "Vastu Decor",
     image: `${CDN}/v1745862541/c2e6db63-b364-4306-af5d-75c89fc6ae92.png`,
-    link: "https://www.vastudecor.site/",
+    link: "https://vastu-decor.com/",
     description:
       "Portfolio site with a design gallery for a home-solutions firm.",
     category: "Business",
@@ -148,7 +161,8 @@ export const projects: Project[] = [
     title: "Travel Agency",
     image: `${CDN}/travel-Agency_zw7s4c.png`,
     link: "https://travelagency.animishchopade.in/",
-    description: "Responsive travel agency site to book dream destination tours.",
+    description:
+      "Responsive travel agency site to book dream destination tours.",
     category: "Frontend",
   },
   {
@@ -166,13 +180,27 @@ export const services = [
     title: "Frontend",
     description:
       "Beautiful, responsive and interactive interfaces with modern frameworks.",
-    stack: ["React", "Next.js", "Angular", "TypeScript", "Tailwind CSS", "RxJS"],
+    stack: [
+      "React",
+      "Next.js",
+      "Angular",
+      "TypeScript",
+      "Tailwind CSS",
+      "RxJS",
+    ],
   },
   {
     title: "Backend",
     description:
       "Robust server-side apps, APIs and databases that power the product.",
-    stack: ["Node.js", "Express", "Spring Boot", "Hono", "Drizzle ORM", "PostgreSQL"],
+    stack: [
+      "Node.js",
+      "Express",
+      "Spring Boot",
+      "Hono",
+      "Drizzle ORM",
+      "PostgreSQL",
+    ],
   },
 ];
 
@@ -209,8 +237,22 @@ export const career = [
 
 export const skills = {
   Languages: ["JavaScript", "TypeScript", "Java"],
-  Frontend: ["React", "Next.js", "Angular", "RxJS", "Tailwind CSS", "HTML / CSS"],
-  Backend: ["Node.js", "Express.js", "Spring Boot", "Hono", "Drizzle ORM", "Prisma"],
+  Frontend: [
+    "React",
+    "Next.js",
+    "Angular",
+    "RxJS",
+    "Tailwind CSS",
+    "HTML / CSS",
+  ],
+  Backend: [
+    "Node.js",
+    "Express.js",
+    "Spring Boot",
+    "Hono",
+    "Drizzle ORM",
+    "Prisma",
+  ],
   Database: ["MongoDB", "PostgreSQL", "MySQL"],
   Tools: ["Git", "AWS", "Vercel", "Postman", "Nginx", "VS Code"],
 };
@@ -239,6 +281,7 @@ export const comeBack = {
   gif: "/michael-no.gif",
   awayTitle: "Oh, so now you're ignoring me? 🙃",
   headline: "Oh, so you just LEAVE? Rude!",
-  subline: "(I was doing so well alone. Anyway, I bet you haven't even seen my best project.)",
+  subline:
+    "(I was doing so well alone. Anyway, I bet you haven't even seen my best project.)",
   button: "Ugh, fine. I'm back.",
 };

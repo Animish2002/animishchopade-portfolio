@@ -1,162 +1,159 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "motion/react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { SplitText, ease } from "@/components/motion";
+import { useEffect, useState } from "react";
+import { motion } from "motion/react";
+import { ArrowDown } from "lucide-react";
+import { ease } from "@/components/motion";
 import { Sunflower } from "@/components/sunflower";
 import { DappledLight } from "@/components/dappled-light";
 import { Lightning } from "@/components/lightning";
-import { profile } from "@/data/portfolio";
+import { profile, projects } from "@/data/portfolio";
+
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.8, ease, delay },
+});
+
+const facts = [
+  { label: "Now", value: profile.current.replace(" @ ", " at ") },
+  { label: "Before", value: "Freelancing — CRMs, landing pages and an LMS for real clients" },
+  { label: "Shipped", value: `${projects.length} projects, one of them a patent` },
+  { label: "Open to", value: "Full-time roles and freelance work" },
+];
 
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-
-  // Soft green glow that trails the cursor.
-  const mx = useMotionValue(0.7);
-  const my = useMotionValue(0.4);
-  const gx = useSpring(useTransform(mx, (v) => `${v * 100}%`), { stiffness: 60, damping: 20 });
-  const gy = useSpring(useTransform(my, (v) => `${v * 100}%`), { stiffness: 60, damping: 20 });
-
   return (
     <section
       id="top"
-      ref={ref}
-      onPointerMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        mx.set((e.clientX - r.left) / r.width);
-        my.set((e.clientY - r.top) / r.height);
-      }}
       className="relative flex min-h-svh flex-col overflow-hidden px-5 pb-28 pt-8 sm:px-10 md:pb-32 md:pt-10"
     >
-      {/* A gradient on a layer the size of the hero: moving it never repaints. */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 will-change-transform"
-        style={{ x: gx, y: gy }}
-      >
-        <div className="absolute left-0 top-0 size-[60rem] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,var(--accent)_25%,transparent)] opacity-[0.05]" />
-      </motion.div>
       <DappledLight />
       <Lightning />
 
-      <motion.div
-        className="relative z-10 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.18em] text-muted"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease, delay: 0.3 }}
+      <motion.header
+        className="relative z-10 flex items-baseline justify-between gap-4 text-sm"
+        {...rise(0.2)}
       >
-        <Availability />
+        <span className="font-medium">{profile.name}</span>
         <Clock />
-      </motion.div>
+      </motion.header>
 
-      <motion.div style={{ y, opacity }} className="relative z-10 mt-auto">
-        <div className="flex items-end justify-between gap-4">
-          <h1 className="text-[clamp(3.6rem,15vw,13.5rem)] font-semibold leading-[0.88] tracking-[-0.05em]">
-            <SplitText text="Animish" delay={0.4} />
+      <div className="relative z-10 mt-auto grid items-end gap-6 pt-16 lg:grid-cols-12 lg:gap-10">
+        <div className="order-2 lg:order-1 lg:col-span-8">
+          <motion.h1
+            className="max-w-[22ch] text-[clamp(2rem,4.4vw,4.25rem)] font-medium leading-[1.08] tracking-[-0.03em]"
+            {...rise(0.35)}
+          >
+            Hey, I&apos;m{" "}
+            <span className="relative inline-block">
+              Animish.
+              <Scribble />
+            </span>
             <br />
-            <SplitText
-              text="Chopade"
-              delay={0.65}
-              className="font-serif font-normal italic tracking-[-0.03em] text-accent"
-            />
-          </h1>
-          <Sunflower delay={1} className="mb-[1%] h-[clamp(9rem,26vw,24rem)] shrink-0" />
+            I build websites and web&nbsp;apps
+            <span className="text-muted">
+              {" "}— the part you click, the part that answers, and the database behind&nbsp;it.
+            </span>
+          </motion.h1>
         </div>
 
-        <motion.div
-          className="mt-10 grid gap-8 border-t pt-8 sm:grid-cols-2 sm:items-end lg:grid-cols-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease, delay: 1.2 }}
-        >
-          <p className="max-w-md text-lg leading-relaxed text-muted sm:col-span-2 md:text-xl lg:col-span-6">
-            <span className="text-foreground">Full-stack developer</span> building fast, thoughtful
-            web products — from the first pixel to the database.
-          </p>
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted lg:col-span-3">
-            Currently
-            <br />
-            <span className="text-foreground">{profile.current}</span>
-          </p>
-          <div className="flex gap-3 whitespace-nowrap sm:justify-end lg:col-span-3">
-            <a
-              href="#work"
-              className="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-accent-foreground transition-transform hover:scale-[1.03] active:scale-95"
-            >
-              See work
-              <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" />
-            </a>
-            <a
-              href="#contact"
-              className="glass-subtle relative group inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm transition-colors hover:bg-accent-soft"
-            >
-              Say hi
-              <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-          </div>
-        </motion.div>
+        <div className="relative order-1 flex justify-end lg:order-2 lg:col-span-4">
+          <MarginNote />
+          <Sunflower delay={0.8} className="h-[clamp(9rem,24vw,22rem)]" />
+        </div>
+      </div>
+
+      <motion.div
+        className="relative z-10 mt-12 grid gap-10 border-t border-foreground/15 pt-6 lg:grid-cols-12"
+        {...rise(1)}
+      >
+        <dl className="grid gap-x-6 gap-y-2.5 text-[15px] sm:grid-cols-[5.5rem_1fr] lg:col-span-8">
+          {facts.map((f) => (
+            <div key={f.label} className="contents">
+              <dt className="text-muted">{f.label}</dt>
+              <dd className="-mt-2 mb-1 sm:m-0">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end lg:justify-end">
+          <a
+            href="#work"
+            className="group inline-flex items-center gap-2 rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition-transform active:scale-[0.97]"
+          >
+            Look at the work
+            <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" />
+          </a>
+          <a
+            href={`mailto:${profile.email}`}
+            className="text-sm text-muted underline decoration-foreground/25 underline-offset-4 transition-colors hover:text-foreground hover:decoration-accent"
+          >
+            or just email me — {profile.email}
+          </a>
+        </div>
       </motion.div>
     </section>
   );
 }
 
-const openTo = ["full-time roles", "freelance projects", "collaborations"];
-
-/**
- * Frosted status badge: live dot plus a cycling list of what I'm open to.
- * Every word sits in the same grid cell, so the badge is always as wide as
- * the longest one and never resizes; only transform/opacity animate.
- */
-function Availability() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setI((n) => (n + 1) % openTo.length), 2600);
-    return () => clearInterval(id);
-  }, []);
-  const prev = (i - 1 + openTo.length) % openTo.length;
-
+/** A quick pen underline, drawn in two uneven passes like a real one. */
+function Scribble() {
   return (
-    <a
-      href="#contact"
-      className="glass-subtle glass-static group relative flex items-center gap-2.5 rounded-full py-1.5 pl-2.5 pr-3 font-sans text-[13px] normal-case tracking-normal text-foreground/90 transition-colors hover:text-foreground"
+    <svg
+      aria-hidden
+      viewBox="0 0 300 24"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute -bottom-[0.12em] left-[-2%] h-[0.28em] w-[104%] overflow-visible text-accent"
     >
-      <span className="relative flex size-2.5 items-center justify-center">
-        <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-40 [animation-duration:1.8s]" />
-        <span className="relative size-2 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]" />
-      </span>
-      <span className="text-muted">Available for</span>
-      <span className="grid h-5 overflow-hidden">
-        {openTo.map((label, n) => {
-          const state = n === i ? "in" : n === prev ? "out" : "wait";
-          return (
-            <motion.span
-              key={label}
-              aria-hidden={state !== "in"}
-              className="col-start-1 row-start-1 whitespace-nowrap leading-5"
-              initial={false}
-              animate={{
-                y: state === "in" ? "0%" : state === "out" ? "-100%" : "100%",
-                opacity: state === "in" ? 1 : 0,
-              }}
-              transition={state === "wait" ? { duration: 0 } : { duration: 0.5, ease }}
-            >
-              {label}
-            </motion.span>
-          );
-        })}
-      </span>
-      <ArrowUpRight className="size-3.5 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
-    </a>
+      {[
+        { d: "M4 15 C 70 7, 170 5, 296 10", delay: 1.1 },
+        { d: "M28 19 C 110 13, 210 12, 272 15", delay: 1.45 },
+      ].map((p) => (
+        <motion.path
+          key={p.d}
+          d={p.d}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="4"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.45, delay: p.delay, ease: "easeOut" }}
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** Handwritten aside pointing at the sunflower, which drops suns you can click. */
+function MarginNote() {
+  return (
+    <motion.div
+      aria-hidden
+      className="pointer-events-none absolute right-[clamp(8rem,21vw,19rem)] top-[18%] hidden -rotate-6 font-hand text-2xl leading-6 text-muted md:block"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6, delay: 3 }}
+    >
+      he makes suns.
+      <br />
+      click them, he likes it
+      <svg viewBox="0 0 90 50" className="absolute -right-20 top-3 w-20 overflow-visible">
+        <motion.path
+          d="M2 10 C 30 0, 60 8, 78 34 M66 30 L79 36 L80 22"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.6, delay: 3.3, ease: "easeOut" }}
+        />
+      </svg>
+    </motion.div>
   );
 }
 
@@ -177,8 +174,8 @@ function Clock() {
   }, []);
 
   return (
-    <span className="hidden sm:inline">
-      Pune, IN <span className="text-foreground">{time ?? "--:--"}</span> IST
+    <span className="text-muted">
+      Pune, India · <span className="tabular-nums text-foreground">{time ?? "--:--"}</span> IST
     </span>
   );
 }

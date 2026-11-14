@@ -21,6 +21,7 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-instrument-serif);
+  --font-hand: var(--font-caveat);
   --animate-marquee: marquee 40s linear infinite;
   --animate-sway: sway 6s ease-in-out infinite;
 
@@ -326,15 +327,6 @@
    a live backdrop blur re-composites every frame and shimmers. */
 .glass-subtle.glass-static {
   backdrop-filter: none;
-}
-
-/* Custom cursor (mouse only, toggled from JS): hide the native one, keep the caret in fields */
-.custom-cursor,
-.custom-cursor * {
-  cursor: none !important;
-}
-.custom-cursor :is(input, textarea, [contenteditable="true"]) {
-  cursor: text !important;
 }
 
 .mask-fade-x {

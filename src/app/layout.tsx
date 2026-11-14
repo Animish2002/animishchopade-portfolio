@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Caveat, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/providers";
 
@@ -11,6 +11,7 @@ const serif = Instrument_Serif({
   style: ["normal", "italic"],
   variable: "--font-instrument-serif",
 });
+const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
 
 export const metadata: Metadata = {
   title: "Animish Chopade - Full Stack Developer",
@@ -81,7 +82,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${sans.variable} ${mono.variable} ${serif.variable} grain`}
+        className={`${sans.variable} ${mono.variable} ${serif.variable} ${hand.variable} grain`}
       >
         <Providers>{children}</Providers>
       </body>

@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { ReactLenis } from "lenis/react";
 import { MotionConfig } from "motion/react";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Cursor } from "@/components/cursor";
 import { AudioProvider } from "@/components/audio-provider";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
@@ -18,7 +17,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="light"
       enableSystem={false}
       disableTransitionOnChange
     >
@@ -27,7 +26,6 @@ export default function Providers({ children }: { children: React.ReactNode }) {
         <AudioProvider>
           {children}
         </AudioProvider>
-        <Cursor />
       </MotionConfig>
     </ThemeProvider>
   );
