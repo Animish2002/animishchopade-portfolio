@@ -71,6 +71,14 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "PrepArena",
+    image: "/projects/preparena.png",
+    link: "https://prep-arena.animishchopade.in/",
+    description:
+      "Interview prep platform with spaced revisions, real-time 1v1 coding battles, chat and study groups, XP leaderboards and a LeetCode auto-sync extension.",
+    category: "Fullstack",
+  },
+  {
     title: "Xopy",
     image: `${CDN}/xopy_azpyoy.png`,
     link: "https://xopy.in/",
@@ -164,14 +172,6 @@ export const projects: Project[] = [
     description:
       "Responsive travel agency site to book dream destination tours.",
     category: "Frontend",
-  },
-  {
-    title: "Wick Wear",
-    image: `${CDN}/50e1a030-838f-4ecc-b3bc-2808d812e499.png`,
-    link: "https://weakwear.animishchopade.in/",
-    description:
-      "A John Wick–inspired e-commerce platform with efficient product management.",
-    category: "E-commerce",
   },
 ];
 
